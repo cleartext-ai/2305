@@ -1,0 +1,106 @@
+/* ClearText AI — дизайн «Розмова»: бульбашки, суцільні поверхні, великий контрастний текст */
+:root{
+  --ct-bg:#eef0fa; --ct-surface:#fff; --ct-text:#17132e; --ct-text2:#4b4766; --ct-text3:#77738f;
+  --ct-fill:#fff; --ct-fill2:#e6e3f8; --ct-fill3:#f1f0fa; --ct-hair:#d9d6ec; --ct-sheet:#fff;
+  --ct-a1:#5436e8; --ct-a2:#d92d74; --ct-accent:#5436e8; --ct-accent-glow:rgba(84,54,232,.25);
+  --ct-ok:#0b7a4b; --ct-bad:#c22544; --ct-warn:#935400; --ct-link:#5436e8;
+  --ct-mesh:#eef0fa; --ct-sheen:linear-gradient(transparent,transparent); --ct-inner:0 0 0 0 transparent;
+  --ct-shadow:0 2px 0 var(--ct-hair);
+}
+@media (prefers-color-scheme:dark){:root{
+  --ct-bg:#100d20; --ct-surface:#1c1833; --ct-text:#fbfaff; --ct-text2:#c6c2de; --ct-text3:#938eb0;
+  --ct-fill:#1c1833; --ct-fill2:#2d2752; --ct-fill3:#242041; --ct-hair:#37315c; --ct-sheet:#1c1833;
+  --ct-a1:#a48fff; --ct-a2:#ff7fb0; --ct-accent:#6a4cf5; --ct-ok:#63e6ab; --ct-bad:#ff8b98; --ct-warn:#ffca6b; --ct-link:#c3b5ff;
+  --ct-mesh:#100d20;
+}}
+#app-screen{font-family:'Onest',system-ui,sans-serif}
+#app-screen :is(button,textarea,input){font-family:inherit}
+
+/* шапка */
+#app-screen .app-header{display:flex;align-items:center;gap:12px;background:var(--ct-bg);backdrop-filter:none;-webkit-backdrop-filter:none;
+  padding:calc(var(--safe-top) + 12px) max(18px,calc((100% - 680px)/2)) 12px}
+#app-screen .app-header::before,#app-screen .fix-brand{display:none}
+#app-screen .app-header-title{font-size:20px;font-weight:800}
+#app-screen .app-body{width:100%;max-width:720px;margin:0 auto;padding-left:16px;padding-right:16px}
+#app-screen .tab-panel{gap:18px}
+#app-screen .fix-hero{margin:0;padding:10px 4px 0}
+#app-screen .fix-hero-title,#app-screen .tab-intro-title{font-size:clamp(30px,8vw,44px);font-weight:800;letter-spacing:-.035em;line-height:1.08;margin:0}
+#app-screen .tab-intro{padding:8px 4px 0}
+#app-screen .tab-intro-sub{font-size:16px;margin-top:6px}
+
+/* бульбашки */
+#app-screen .card{position:relative;overflow:visible;background:var(--ct-surface);border:2px solid var(--ct-hair);border-radius:28px 28px 28px 8px;
+  box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+#app-screen .card::before{display:none}
+#app-screen .card:focus-within{border-color:var(--ct-a1);box-shadow:0 0 0 4px var(--ct-accent-glow)}
+#app-screen .card-title{font-size:15px;color:var(--ct-text2)}
+#app-screen .card-title span{display:none}
+#app-screen :is(#text-input,.speak-textarea){font-size:20px;line-height:1.5;min-height:200px;max-height:42dvh;padding:12px 22px 20px}
+#app-screen .card-footer{display:flex;justify-content:flex-end;padding:0 20px 14px}
+
+/* головна кнопка */
+#app-screen #tab-fix>.card:not(#result-card){order:0}
+#app-screen #tab-fix .btn-fix,#app-screen .btn-fix{order:0;display:flex;width:auto;align-self:stretch;margin:0;min-height:58px;font-size:18px;font-weight:700}
+#app-screen .card-footer{align-items:center;justify-content:space-between;gap:14px;padding:12px 12px 12px 20px;border-top:2px solid var(--ct-hair)}
+#app-screen #tab-fix .card-footer .btn-fix{align-self:auto;flex:0 1 230px;min-height:54px}
+#app-screen .btn-fix{background:var(--ct-accent);border-radius:18px;box-shadow:0 5px 0 rgba(48,24,150,.45)}
+#app-screen .btn-fix::before{display:none}
+#app-screen .btn-fix:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 rgba(48,24,150,.45)}
+
+/* відповідь: бульбашка «з іншого боку» */
+#app-screen #result-card{border-color:var(--ct-a1);border-radius:28px 28px 8px 28px}
+#app-screen .result-text{font-size:25px;line-height:1.45;font-weight:600}
+#app-screen .result-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 12px 14px}
+#app-screen .act-btn{width:100%;height:auto;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  border:0;border-radius:16px;background:var(--ct-fill2);box-shadow:none;font-size:12px;font-weight:600;color:var(--ct-text)}
+#app-screen .act-btn::before{display:none}
+#copyBtn::after{content:'Копіювати'}#shareBtn::after{content:'Поділитись'}#useBtn::after{content:'Редагувати'}#clearBtn::after{content:'Очистити'}
+#app-screen .change-item{border-radius:16px;background:var(--ct-fill3)}
+#app-screen .change-item::before{display:none}
+
+/* шаблони: суцільний список, зручний для великого пальця */
+#app-screen #templates-list .template-group{display:flex;flex-direction:column;background:var(--ct-surface);border:2px solid var(--ct-hair);border-radius:22px;overflow:hidden;box-shadow:none;gap:0;padding:0}
+#app-screen #templates-list .template-item,#app-screen #templates-list .template-item:last-child:nth-child(odd){display:flex;flex-direction:row;align-items:center;gap:14px;min-height:64px;padding:12px 16px;background:none;border:0;border-radius:0;box-shadow:none}
+#app-screen #templates-list .template-item+.template-item{border-top:1px solid var(--ct-hair)}
+#app-screen #templates-list .template-item::before{display:none}
+#app-screen #templates-list .template-item:active{background:var(--ct-fill2)}
+#app-screen #templates-list .template-text{flex:1;font-size:18px;text-align:left}
+#app-screen #templates-list .template-arrow{position:static}
+#app-screen .template-cat-title{font-size:19px;font-weight:800;color:var(--ct-text);margin:8px 4px 10px}
+
+/* спілкування */
+#app-screen .speak-action-btn--icon-only{width:100%;height:64px;border-radius:18px}
+#app-screen .speak-actions--icon{align-items:stretch;padding:12px}
+#app-screen .speak-action-btn--icon-only::after{content:'Прочитати вголос';margin-left:10px;font-size:18px;font-weight:700}
+#app-screen .listen-card{border-radius:28px 28px 8px 28px}
+#app-screen .listen-transcript{width:100%;min-height:160px;font-size:26px;line-height:1.4;background:var(--ct-fill3);border-radius:18px;padding:16px}
+#app-screen .listen-mic-btn{width:84px;height:84px}
+
+/* навігація: закріплена внизу */
+:root{--ct-nav-h:72px;--ct-nav-bottom:0px}
+#app-screen .tab-bar{width:100%;bottom:0;border-radius:0;padding:6px 6px calc(6px + var(--safe-bottom))}
+#app-screen .tab-bar::after{background:var(--ct-surface);border-top:2px solid var(--ct-hair);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+#app-screen .tab-indicator{bottom:calc(6px + var(--safe-bottom));border-radius:18px;background:var(--ct-fill2);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+#app-screen .tab-indicator::before,#app-screen .tab-indicator::after{display:none}
+#app-screen .tab-btn{font-size:13px;min-height:58px;border-radius:18px}
+#app-screen .app-body{padding-bottom:calc(var(--safe-bottom) + 100px)}
+
+/* широкий екран: бокова навігація та дві колонки */
+@media (min-width:960px){
+  #app-screen{padding-left:240px}
+  #app-screen .app-header{padding-left:40px}
+  #app-screen .app-body{max-width:1120px;padding:12px 40px 40px}
+  #app-screen .tab-bar{left:0;top:0;bottom:0;transform:none;width:240px;flex-direction:column;justify-content:flex-start;gap:8px;padding:88px 14px}
+  #app-screen .tab-bar::after{border-top:0;border-right:2px solid var(--ct-hair)}
+  #app-screen .tab-indicator{display:none}
+  #app-screen .tab-btn{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;padding:0 16px;font-size:16px}
+  #app-screen .tab-btn.active{background:var(--ct-fill2)}
+  #app-screen #tab-fix.active:has(#result-card[style*="block"]){display:grid;grid-template-columns:1fr 1fr;align-items:start}
+  #app-screen #tab-fix.active:has(#result-card[style*="block"]) .error-box{grid-column:1/-1;grid-row:2}
+  #app-screen #tab-fix.active:has(#result-card[style*="block"]) #result-card{grid-column:2;grid-row:1}
+  #app-screen #tab-fix.active:has(#result-card[style*="block"])>.card:not(#result-card){grid-column:1;grid-row:1}
+  #app-screen #tab-speak.active{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;grid-auto-flow:column;align-items:start}
+  #app-screen #tab-speak .tab-intro{margin:0!important;align-self:end}
+  #app-screen #templates-list{columns:2;column-gap:20px}
+  #app-screen .template-cat{break-inside:avoid}
+}
