@@ -19,7 +19,7 @@
 /* шапка */
 #app-screen .app-header{display:flex;align-items:center;gap:12px;background:var(--ct-bg);backdrop-filter:none;-webkit-backdrop-filter:none;
   padding:calc(var(--safe-top) + 12px) max(18px,calc((100% - 680px)/2)) 12px}
-#app-screen .app-header::before,#app-screen .fix-brand{display:none}
+#app-screen .app-header::before{display:none}
 #app-screen .app-header-title{font-size:20px;font-weight:800}
 #app-screen .app-body{width:100%;max-width:720px;margin:0 auto;padding-left:16px;padding-right:16px}
 #app-screen .tab-panel{gap:18px}
@@ -103,4 +103,13 @@
   #app-screen #tab-speak .tab-intro{margin:0!important;align-self:end}
   #app-screen #templates-list{columns:2;column-gap:20px}
   #app-screen .template-cat{break-inside:avoid}
+}
+
+/* виправлення: меню, відступи, банер, логотип */
+#app-screen .tab-btn.active,#app-screen .tab-btn.is-target{color:var(--ct-a1)}
+#app-screen .fix-brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+#app-screen #tab-fix>.card:not(#result-card){margin:0}
+#app-screen #appBanner{position:relative;left:auto;right:auto;bottom:auto;transform:none;margin:4px auto 0;width:calc(100% - 32px);max-width:720px}
+@media (min-width:960px){
+  #app-screen .tab-bar{left:0;right:auto;margin:0;transform:none;translate:none}
 }
