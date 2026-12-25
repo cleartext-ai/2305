@@ -1604,3 +1604,7 @@ body.admin-light-theme .model-add-input option.opt-disabled-model {
     background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0) 46%, rgba(255,255,255,0.025)), rgba(0,0,0,0.24);
   }
 }
+
+/* ══ Навігація лише зі значками ══ */
+.tab-btn { min-height: 54px; }
+.tab-btn svg { width: 28px; height: 28px; }
