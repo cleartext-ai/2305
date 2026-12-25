@@ -1612,3 +1612,4 @@ body.admin-light-theme .model-add-input option.opt-disabled-model {
 /* Антирусизм: відступи тексту в картці результату */
 #antirusOut { padding: 20px 26px 4px; overflow-wrap: anywhere; }
 #antirusList:not(:empty) { padding: 8px 26px 0; }
+#antirusList:not(:empty) { padding: 16px 26px 4px; }
