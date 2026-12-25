@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <title>ClearText AI</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261226d">
+<link rel="stylesheet" href="style.css?v=20261226e">
 </head>
 <body>
 
@@ -602,16 +602,43 @@
 
     <!-- ═══ TAB: АНТИРУСИЗМ ═══ -->
     <div class="tab-panel" id="tab-antirus">
-      <div class="tab-intro">
-        <div class="tab-intro-title">Антирусизм</div>
-        <div class="tab-intro-sub">Знайдемо русизми й суржик та запропонуємо українські відповідники</div>
+      <div class="fix-hero">
+        <div class="fix-brand">
+          <div class="ct-logo ct-logo--hero">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="nh-anti" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#8b6cff"/>
+            <stop offset="100%" stop-color="#ff6aa0"/>
+          </linearGradient>
+        </defs>
+        <rect width="36" height="36" rx="8.64" fill="#0d0919"/>
+        <path d="M7.92 12.24 Q7.92 9.36 10.8 9.36 L25.2 9.36 Q28.08 9.36 28.08 12.24 L28.08 20.16 Q28.08 23.04 25.2 23.04 L18 23.04 L12.96 27.36 L13.68 23.04 L10.8 23.04 Q7.92 23.04 7.92 20.16 Z" fill="none" stroke="url(#nh-anti)" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M14.4 16.56 L16.92 19.08 L21.6 13.32" fill="none" stroke="url(#nh-anti)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M28.8 3.6 Q29.52 6.12 32.04 6.84 Q29.52 7.56 28.8 10.08 Q28.08 7.56 25.56 6.84 Q28.08 6.12 28.8 3.6 Z" fill="url(#nh-anti)"/>
+      </svg>
+    </div>
+          <div class="fix-brand-text">
+            <div class="app-header-title">ClearText AI</div>
+            <div class="app-header-sub">Антирусизм</div>
+          </div>
+        </div>
+        <div class="fix-hero-title">Пишіть без русизмів</div>
       </div>
-      <div class="card speak-card">
-        <textarea class="speak-textarea" id="antirusText" maxlength="1500" aria-label="Текст для перевірки" placeholder="Наприклад: на протязі дня я приймав участь у міроприємстві"></textarea>
-        <div class="speak-actions">
-          <button class="speak-action-btn speak-action-btn--primary" id="antirusBtn" type="button">Прибрати русизми</button>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></span> Ваш текст</div>
+        </div>
+        <textarea id="antirusText" aria-label="Текст для перевірки" placeholder="Напишіть текст із русизмами чи суржиком…&#10;Наприклад: «я приймав участь у міроприємстві»"></textarea>
+        <div class="card-footer">
+          <div class="char-count" id="antirusCount">0 / 800</div>
+          <button class="btn-fix" id="antirusBtn" type="button" aria-label="Прибрати русизми" title="Прибрати русизми">
+            <span class="btn-label" aria-hidden="true">✦</span>
+            <div class="spinner"></div>
+          </button>
         </div>
       </div>
+
       <div class="card speak-card" id="antirusResult" style="display:none" aria-live="polite">
         <div id="antirusOut" style="white-space:pre-wrap;font-size:17px;line-height:1.5"></div>
         <div id="antirusList"></div>
@@ -704,7 +731,7 @@
   </nav>
 </div>
 
-<script type="module" src="script.js?v=20261226d"></script>
+<script type="module" src="script.js?v=20261226e"></script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {

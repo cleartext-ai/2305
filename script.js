@@ -1790,7 +1790,7 @@ const ANTIRUS_PROMPT = `Ти редактор української мови. �
 
 async function fixRusisms() {
   const text = document.getElementById('antirusText').value.trim();
-  if (!text) return;
+  if (!text || document.getElementById('antirusBtn').disabled) return;
   const btn = document.getElementById('antirusBtn');
   const card = document.getElementById('antirusResult');
   const out = document.getElementById('antirusOut');
@@ -1798,7 +1798,7 @@ async function fixRusisms() {
   const actions = document.getElementById('antirusActions');
   const fail = msg => { out.style.display = ''; out.textContent = msg; list.innerHTML = ''; actions.style.display = 'none'; card.style.display = 'block'; };
   btn.disabled = true;
-  btn.textContent = 'Перевіряємо…';
+  btn.classList.add('loading');
   card.style.display = 'none';
   try {
     const settings = await getSettings();
@@ -1848,10 +1848,18 @@ async function fixRusisms() {
     fail('Не вдалося перевірити текст. Спробуйте ще раз трохи пізніше.');
   } finally {
     btn.disabled = false;
-    btn.textContent = 'Прибрати русизми';
+    btn.classList.remove('loading');
   }
 }
 document.getElementById('antirusBtn').addEventListener('click', fixRusisms);
+document.getElementById('antirusText').addEventListener('input', e => {
+  const t = e.target;
+  if (t.value.length > 800) t.value = t.value.slice(0, 800);
+  const count = document.getElementById('antirusCount');
+  count.textContent = `${t.value.length} / 800`;
+  count.style.setProperty('--p', t.value.length / 800);
+});
+document.getElementById('antirusText').addEventListener('keydown', e => { if (e.key === 'Enter' && e.ctrlKey) fixRusisms(); });
 document.getElementById('antirusCopy').addEventListener('click', e => copyText(document.getElementById('antirusOut').textContent, e.currentTarget));
 
 function switchTab(tabId) {

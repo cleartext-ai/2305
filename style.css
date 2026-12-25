@@ -795,16 +795,16 @@ body.admin-light-theme .model-add-input option.opt-disabled-model {
   padding: 4px 11px; border-radius: 999px; background: var(--ct-fill3);
 }
 
-#text-input, .speak-textarea {
+#text-input, .speak-textarea, #antirusText {
   width: 100%; background: none; border: none; outline: none; resize: none; display: block;
   color: var(--ct-text); font-size: 17px; font-weight: 500; line-height: 1.55;
   padding: 10px 22px 22px; min-height: 150px; max-height: 280px;
   overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--ct-hair) transparent;
   -webkit-appearance: none; caret-color: var(--ct-a2);
 }
-#text-input::placeholder, .speak-textarea::placeholder { color: var(--ct-text3); font-weight: 500; }
-#text-input::-webkit-scrollbar, .speak-textarea::-webkit-scrollbar { width: 3px; }
-#text-input::-webkit-scrollbar-thumb, .speak-textarea::-webkit-scrollbar-thumb { background: var(--ct-hair); border-radius: 2px; }
+#text-input::placeholder, .speak-textarea::placeholder, #antirusText::placeholder { color: var(--ct-text3); font-weight: 500; }
+#text-input::-webkit-scrollbar, .speak-textarea::-webkit-scrollbar, #antirusText::-webkit-scrollbar { width: 3px; }
+#text-input::-webkit-scrollbar-thumb, .speak-textarea::-webkit-scrollbar-thumb, #antirusText::-webkit-scrollbar-thumb { background: var(--ct-hair); border-radius: 2px; }
 .speak-textarea { border-bottom: 1px solid var(--ct-hair); }
 
 /* ── Головна кнопка ── */
@@ -1042,7 +1042,7 @@ body.admin-light-theme .model-add-input option.opt-disabled-model {
   box-shadow: var(--ct-shadow), var(--ct-inner), 0 0 0 4px rgba(139,108,255,0.16), 0 0 48px -8px var(--ct-accent-glow);
 }
 .card:focus-within::before { background: linear-gradient(150deg, #9b82ff, #ff5fa2 55%, #ffab4d); }
-#text-input::placeholder, .speak-textarea::placeholder { font-weight: 400; }
+#text-input::placeholder, .speak-textarea::placeholder, #antirusText::placeholder { font-weight: 400; }
 
 /* Лічильник-кільце: заповнюється, поки пишете */
 .char-count { display: inline-flex; align-items: center; gap: 8px; --p: 0; }
@@ -1089,13 +1089,13 @@ body.admin-light-theme .model-add-input option.opt-disabled-model {
 .fix-hero { margin-bottom: auto; padding: 20px 8px 8px; }
 .fix-hero-title { font-size: 34px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; color: var(--ct-text); margin-bottom: 8px; }
 .fix-hero-sub { font-size: 16px; font-weight: 500; line-height: 1.45; color: var(--ct-text2); max-width: 280px; }
-#tab-fix.active { flex: 1; justify-content: flex-end; }
-#tab-fix:has(#result-card[style*="block"]) .fix-hero { display: none; }
+#tab-fix.active, #tab-antirus.active { flex: 1; justify-content: flex-end; }
+#tab-fix:has(#result-card[style*="block"]) .fix-hero, #tab-antirus:has(#antirusResult[style*="block"]) .fix-hero { display: none; }
 #result-card { order: 1; }
-#tab-fix .error-box { order: 2; }
-#tab-fix > .card:not(#result-card) { order: 3; }
-#tab-fix #text-input { min-height: 172px; padding-bottom: 80px; }
-#tab-fix .btn-fix {
+#tab-fix .error-box, #tab-antirus .error-box { order: 2; }
+#tab-fix > .card:not(#result-card), #tab-antirus > .card:not(#antirusResult) { order: 3; }
+#tab-fix #text-input, #tab-antirus #antirusText { min-height: 172px; padding-bottom: 80px; }
+#tab-fix .btn-fix, #tab-antirus .btn-fix {
   order: 4; width: auto; align-self: flex-end; min-height: 52px; padding: 0 24px;
   margin: -70px 12px 0 0; z-index: 6; font-size: 16px;
 }
@@ -1178,18 +1178,18 @@ body.admin-light-theme .model-add-input option.opt-disabled-model {
 }
 
 /* «Виправлення»: результат зверху під шапкою, поле — прикріплене над навігацією */
-#tab-fix.active { justify-content: flex-start; }
+#tab-fix.active, #tab-antirus.active { justify-content: flex-start; }
 .fix-hero { margin: auto 0; padding: 20px 8px; }
 #result-card { scroll-margin-top: calc(var(--safe-top, 0px) + 74px); }
-#tab-fix > .card:not(#result-card) {
+#tab-fix > .card:not(#result-card), #tab-antirus > .card:not(#antirusResult) {
   position: sticky; bottom: calc(var(--ct-nav-bottom) + var(--ct-nav-h) + 12px); z-index: 20; margin-top: auto;
 }
-#tab-fix #text-input { min-height: 84px; padding-bottom: 8px; }
+#tab-fix #text-input, #tab-antirus #antirusText { min-height: 84px; padding-bottom: 8px; }
 .card-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 12px 12px 22px; }
-#tab-fix .btn-fix { width: auto; align-self: auto; min-height: 48px; padding: 0 22px; margin: 0; z-index: auto; font-size: 16px; order: 0; }
+#tab-fix .btn-fix, #tab-antirus .btn-fix { width: auto; align-self: auto; min-height: 48px; padding: 0 22px; margin: 0; z-index: auto; font-size: 16px; order: 0; }
 
 /* Поле над навігацією — щільніше, щоб контент під ним не просвічував */
-#tab-fix > .card:not(#result-card) {
+#tab-fix > .card:not(#result-card), #tab-antirus > .card:not(#antirusResult) {
   background: var(--ct-sheen), color-mix(in srgb, var(--ct-bg) 74%, transparent);
 }
 
@@ -1197,8 +1197,8 @@ body.admin-light-theme .model-add-input option.opt-disabled-model {
 .tab-bar.dragging .tab-btn, .tab-bar.dragging .tab-btn:active { transform: none; }
 
 /* Кнопка виправлення — лише зірочка */
-#tab-fix .btn-fix { width: 52px; height: 52px; min-height: 52px; padding: 0; border-radius: 50%; flex-shrink: 0; }
-#tab-fix .btn-fix .btn-label { font-size: 26px; line-height: 1; }
+#tab-fix .btn-fix, #tab-antirus .btn-fix { width: 52px; height: 52px; min-height: 52px; padding: 0; border-radius: 50%; flex-shrink: 0; }
+#tab-fix .btn-fix .btn-label, #tab-antirus .btn-fix .btn-label { font-size: 26px; line-height: 1; }
 
 /* ══ v5: прозоріша панель, рух лінзи керує JS (пружини) ══ */
 .tab-indicator { transition: none; will-change: translate, scale, width; }
@@ -1296,7 +1296,7 @@ body.admin-light-theme .model-add-input option.opt-disabled-model {
 .ct-logo--hero svg { width: 56px; height: 56px; }
 .fix-brand .app-header-title { font-size: 22px; }
 .fix-brand .app-header-sub { font-size: 14px; }
-#app-screen:has(#tab-fix.active):not(:has(#result-card[style*="block"])) .app-header { visibility: hidden; }
+#app-screen:has(#tab-fix.active):not(:has(#result-card[style*="block"])) .app-header, #app-screen:has(#tab-antirus.active):not(:has(#antirusResult[style*="block"])) .app-header { visibility: hidden; }
 
 /* 4. Результат — лише виправлений текст; шапка без розмиття (воно давало світлу смугу з різким краєм) */
 #result-card .changes-header, #changes-list { display: none !important; }
