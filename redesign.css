@@ -76,25 +76,9 @@
 #app-screen .listen-transcript{width:100%;min-height:160px;font-size:26px;line-height:1.4;background:var(--ct-fill3);border-radius:18px;padding:16px}
 #app-screen .listen-mic-btn{width:84px;height:84px}
 
-/* навігація: закріплена внизу */
-:root{--ct-nav-h:72px;--ct-nav-bottom:0px}
-#app-screen .tab-bar{width:100%;bottom:0;border-radius:0;padding:6px 6px calc(6px + var(--safe-bottom))}
-#app-screen .tab-bar::after{background:var(--ct-surface);border-top:2px solid var(--ct-hair);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
-#app-screen .tab-indicator{bottom:calc(6px + var(--safe-bottom));border-radius:18px;background:var(--ct-fill2);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
-#app-screen .tab-indicator::before,#app-screen .tab-indicator::after{display:none}
-#app-screen .tab-btn{font-size:13px;min-height:58px;border-radius:18px}
-#app-screen .app-body{padding-bottom:calc(var(--safe-bottom) + 100px)}
-
-/* широкий екран: бокова навігація та дві колонки */
+/* широкий екран: дві колонки */
 @media (min-width:960px){
-  #app-screen{padding-left:240px}
-  #app-screen .app-header{padding-left:40px}
-  #app-screen .app-body{max-width:1120px;padding:12px 40px 40px}
-  #app-screen .tab-bar{left:0;top:0;bottom:0;transform:none;width:240px;flex-direction:column;justify-content:flex-start;gap:8px;padding:88px 14px}
-  #app-screen .tab-bar::after{border-top:0;border-right:2px solid var(--ct-hair)}
-  #app-screen .tab-indicator{display:none}
-  #app-screen .tab-btn{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;padding:0 16px;font-size:16px}
-  #app-screen .tab-btn.active{background:var(--ct-fill2)}
+  #app-screen .app-body{max-width:1120px;padding-left:40px;padding-right:40px}
   #app-screen #tab-fix.active:has(#result-card[style*="block"]){display:grid;grid-template-columns:1fr 1fr;align-items:start}
   #app-screen #tab-fix.active:has(#result-card[style*="block"]) .error-box{grid-column:1/-1;grid-row:2}
   #app-screen #tab-fix.active:has(#result-card[style*="block"]) #result-card{grid-column:2;grid-row:1}
@@ -106,10 +90,19 @@
 }
 
 /* виправлення: меню, відступи, банер, логотип */
-#app-screen .tab-btn.active,#app-screen .tab-btn.is-target{color:var(--ct-a1)}
 #app-screen .fix-brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
 #app-screen #tab-fix>.card:not(#result-card){margin:0}
 #app-screen #appBanner{position:relative;left:auto;right:auto;bottom:auto;transform:none;margin:4px auto 0;width:calc(100% - 32px);max-width:720px}
 @media (min-width:960px){
-  #app-screen .tab-bar{left:0;right:auto;margin:0;transform:none;translate:none}
 }
+
+/* навігація iOS 27: повертаємо скляні змінні, стиль панелі бере зі style.css */
+#app-screen .tab-bar{font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --ct-fill:rgba(255,255,255,.075);--ct-fill2:rgba(255,255,255,.13);
+  --ct-sheen:linear-gradient(165deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 46%,rgba(255,255,255,.065));
+  --ct-inner:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -16px 30px -20px rgba(255,255,255,.14)}
+#app-screen .tab-bar button{font-family:inherit}
+@media (prefers-color-scheme:light){#app-screen .tab-bar{
+  --ct-fill:rgba(255,255,255,.56);--ct-fill2:rgba(255,255,255,.8);
+  --ct-sheen:linear-gradient(165deg,rgba(255,255,255,.7),rgba(255,255,255,.12) 48%,rgba(255,255,255,.3));
+  --ct-inner:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -14px 26px -20px rgba(130,90,220,.22)}}
