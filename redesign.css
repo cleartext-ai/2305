@@ -106,3 +106,30 @@
   --ct-fill:rgba(255,255,255,.56);--ct-fill2:rgba(255,255,255,.8);
   --ct-sheen:linear-gradient(165deg,rgba(255,255,255,.7),rgba(255,255,255,.12) 48%,rgba(255,255,255,.3));
   --ct-inner:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -14px 26px -20px rgba(130,90,220,.22)}}
+
+/* крапля роси: --dew (0 у спокої, 1 у русі) виставляє script.js */
+#app-screen .tab-bar::after{backdrop-filter:blur(22px) saturate(230%);-webkit-backdrop-filter:blur(22px) saturate(230%)}
+#app-screen #tabIndicator{
+  border-radius:calc(34px - var(--dew,0)*6px) calc(34px + var(--dew,0)*8px) calc(34px - var(--dew,0)*4px) calc(34px + var(--dew,0)*10px);
+  background:
+    radial-gradient(60% 45% at 28% 8%,rgba(255,255,255,calc(.22 + var(--dew,0)*.5)),transparent 70%),
+    radial-gradient(70% 55% at 74% 100%,rgba(150,200,255,calc(.14 + var(--dew,0)*.36)),transparent 72%),
+    rgba(255,255,255,calc(.11 - var(--dew,0)*.08));
+  backdrop-filter:blur(calc(2px - var(--dew,0)*2px)) saturate(calc(1.3 + var(--dew,0))) brightness(calc(1.08 + var(--dew,0)*.14)) contrast(calc(1 + var(--dew,0)*.12));
+  -webkit-backdrop-filter:blur(calc(2px - var(--dew,0)*2px)) saturate(calc(1.3 + var(--dew,0))) brightness(calc(1.08 + var(--dew,0)*.14)) contrast(calc(1 + var(--dew,0)*.12));
+  box-shadow:
+    inset 0 1.5px 1px rgba(255,255,255,.8), inset 0 -2px 3px rgba(255,255,255,.4),
+    inset calc(var(--dew,0)*7px) 0 10px -4px rgba(120,220,255,calc(var(--dew,0)*.75)),
+    inset calc(var(--dew,0)*-7px) 0 10px -4px rgba(255,130,200,calc(var(--dew,0)*.7)),
+    0 calc(6px + var(--dew,0)*10px) calc(18px + var(--dew,0)*14px) rgba(4,1,18,.3);
+}
+/* два відблиски, як на краплі */
+#app-screen #tabIndicator::before,#app-screen #tabIndicator::after{content:'';display:block;position:absolute;inset:auto;border:0;padding:0;border-radius:50%;background:#fff;-webkit-mask:none;mask:none;box-shadow:none;filter:blur(.6px);opacity:var(--dew,0)}
+#app-screen #tabIndicator::before{top:5px;left:16%;width:26%;height:5px}
+#app-screen #tabIndicator::after{bottom:6px;right:14%;width:7px;height:7px}
+@media (prefers-color-scheme:light){
+  #app-screen #tabIndicator{box-shadow:inset 0 1.5px 1px #fff,inset 0 -2px 4px rgba(90,70,200,.28),
+    inset calc(var(--dew,0)*7px) 0 10px -4px rgba(40,160,255,calc(var(--dew,0)*.55)),
+    inset calc(var(--dew,0)*-7px) 0 10px -4px rgba(240,60,150,calc(var(--dew,0)*.5)),
+    0 0 0 1px rgba(90,70,160,.14),0 calc(5px + var(--dew,0)*9px) 18px rgba(80,50,160,.2)}
+}
