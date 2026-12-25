@@ -1788,6 +1788,26 @@ const ANTIRUS_PROMPT = `Ти редактор української мови. �
 {TEXT}
 </text>`;
 
+// Явні російські слова замінюємо самі: AI інколи їх пропускає.
+// Сюди лише те, чого в українській немає (фрази — перед окремими словами).
+const RU_WORDS = [
+  ['потому что','тому що'], ['доброе утро','доброго ранку'], ['добрый день','добрий день'], ['добрый вечер','добрий вечір'],
+  ['здравствуйте','добрий день'], ['привет','привіт'], ['спасибо','дякую'], ['пожалуйста','будь ласка'], ['извините','вибачте'], ['извини','вибач'],
+  ['конечно','звичайно'], ['сейчас','зараз'], ['щас','зараз'], ['сегодня','сьогодні'], ['вчера','учора'],
+  ['хорошо','добре'], ['очень','дуже'], ['сколько','скільки'], ['почему','чому'], ['вообще','взагалі'], ['короче','коротше'], ['что','що']
+];
+function fixRuWords(text) {
+  let count = 0;
+  for (const [ru, uk] of RU_WORDS) {
+    const re = new RegExp(`(?<![\\p{L}'’-])${ru}(?![\\p{L}'’-])`, 'giu');
+    text = text.replace(re, m => {
+      count++;
+      return m[0] !== m[0].toLowerCase() ? uk[0].toUpperCase() + uk.slice(1) : uk;
+    });
+  }
+  return { text, count };
+}
+
 async function fixRusisms() {
   const text = document.getElementById('antirusText').value.trim();
   if (!text || document.getElementById('antirusBtn').disabled) return;
@@ -1809,6 +1829,7 @@ async function fixRusisms() {
         if (snap.exists() && (snap.data().total || 0) >= settings.dailyLimit) return fail('Денний ліміт запитів вичерпано. Спробуйте завтра.');
       } catch {}
     }
+    const local = fixRuWords(text);
     const all = settings.models || DEFAULT_MODELS;
     const ids = all.filter(m => m.enabled).map(m => m.id);
     const first = document.getElementById('modelSelect').value;
@@ -1820,7 +1841,7 @@ async function fixRusisms() {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            contents: [{ role: 'user', parts: [{ text: ANTIRUS_PROMPT.split('{TEXT}').join(text) }] }],
+            contents: [{ role: 'user', parts: [{ text: ANTIRUS_PROMPT.split('{TEXT}').join(local.text) }] }],
             generationConfig: { temperature: 0, maxOutputTokens: 2048, responseMimeType: 'application/json' }
           })
         });
@@ -1833,14 +1854,14 @@ async function fixRusisms() {
         const unknown = Array.isArray(r.unknown) ? r.unknown.filter(w => typeof w === 'string' && w.trim()) : [];
         // якщо в тексті самі лише неіснуючі слова, повторювати й копіювати нічого
         const bare = s => s.toLowerCase().replace(/[^\p{L}]/gu, '');
-        const onlyUnknown = unknown.length > 0 && bare(unknown.join('')) === bare(text);
+        const onlyUnknown = unknown.length > 0 && bare(unknown.join('')) === bare(local.text);
         out.style.display = onlyUnknown ? 'none' : '';
         list.innerHTML = unknown.length
           ? unknown.map(w => `<div style="color:var(--ct-warn);font-weight:600">Слова «${escHtml(w)}» не існує.</div>`).join('')
-          : changes.length ? '' : '<div class="no-changes">Русизмів не знайдено.</div>';
+          : changes.length || local.count ? '' : '<div class="no-changes">Русизмів не знайдено.</div>';
         actions.style.display = onlyUnknown ? 'none' : '';
         card.style.display = 'block';
-        saveStats(changes.length, !changes.length, model, all, performance.now() - start);
+        saveStats(changes.length + local.count, !(changes.length + local.count), model, all, performance.now() - start);
         return;
       } catch {}
     }
