@@ -2243,6 +2243,10 @@ function showResult(data) {
   resultText.textContent = data.corrected;
   _lastFixedText = data.corrected || '';
   changesList.innerHTML = '';
+  // відповідь «не вдалося зрозуміти» — не виправлений текст: без кнопок
+  const unclear = _lastFixedText.startsWith('Не вдалося зрозуміти текст');
+  card.classList.toggle('result-unclear', unclear);
+  card.querySelector('.card-title').lastChild.textContent = unclear ? ' 🤔 Незрозумілий текст' : ' Виправлений текст';
   if (data.noChanges || data.changes.length === 0) {
     badge.textContent = '0';
     changesList.innerHTML = `<div class="no-changes"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Текст вже правильний! Помилок не знайдено.</div>`;

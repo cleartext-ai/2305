@@ -1636,3 +1636,5 @@ body.admin-light-theme .model-add-input option.opt-disabled-model {
 .anti-chip s { color: var(--ct-bad); }
 .anti-chip b { color: var(--ct-ok); }
 #antirusList .no-changes { display: none; }
+#result-card.result-unclear .result-actions { display: none; }
+#result-card.result-unclear .result-text { padding-bottom: 22px; }
