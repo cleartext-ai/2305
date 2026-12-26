@@ -1638,3 +1638,4 @@ body.admin-light-theme .model-add-input option.opt-disabled-model {
 #antirusList .no-changes { display: none; }
 #result-card.result-unclear .result-actions { display: none; }
 #result-card.result-unclear .result-text { padding-bottom: 22px; }
+#antirusTitle.card-title { color: var(--ct-text2); }

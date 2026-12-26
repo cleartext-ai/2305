@@ -1810,6 +1810,12 @@ function fixRuWords(text) {
   return { text, count, pairs };
 }
 
+const ICON_CHECK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+const ICON_QUESTION = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>';
+function setAntirusTitle(text, icon = ICON_CHECK) {
+  document.getElementById('antirusTitle').innerHTML = `<span>${icon}</span> ${text}`;
+}
+
 async function fixRusisms() {
   const text = document.getElementById('antirusText').value.trim();
   if (!text || document.getElementById('antirusBtn').disabled) return;
@@ -1818,7 +1824,7 @@ async function fixRusisms() {
   const out = document.getElementById('antirusOut');
   const list = document.getElementById('antirusList');
   const actions = document.getElementById('antirusActions');
-  const fail = msg => { document.getElementById('antirusTitle').textContent = 'Щось пішло не так'; out.style.display = ''; out.textContent = msg; list.innerHTML = ''; actions.style.display = 'none'; card.style.display = 'block'; };
+  const fail = msg => { setAntirusTitle('Щось пішло не так', ICON_QUESTION); out.style.display = ''; out.textContent = msg; list.innerHTML = ''; actions.style.display = 'none'; card.style.display = 'block'; };
   btn.disabled = true;
   btn.classList.add('loading');
   card.style.display = 'none';
@@ -1863,8 +1869,9 @@ async function fixRusisms() {
           : changes.length || local.count ? '' : '<div class="no-changes">Русизмів не знайдено.</div>';
         actions.style.display = onlyUnknown ? 'none' : '';
         const fixed = changes.length + local.count;
-        document.getElementById('antirusTitle').textContent =
-          onlyUnknown ? '🤔 Такого слова немає' : fixed ? '✨ Тепер без русизмів' : unknown.length ? '🔎 Перевірено' : '👏 Чиста українська';
+        setAntirusTitle(
+          onlyUnknown ? 'Такого слова немає' : fixed ? 'Тепер без русизмів' : unknown.length ? 'Перевірено' : 'Чиста українська',
+          onlyUnknown ? ICON_QUESTION : ICON_CHECK);
         const pairs = [...local.pairs, ...changes].filter(c => c.before && c.after && c.before !== c.after);
         list.insertAdjacentHTML('afterbegin', pairs.map(c =>
           `<span class="anti-chip"><s>${escHtml(c.before)}</s> → <b>${escHtml(c.after)}</b></span>`).join(''));
@@ -2246,7 +2253,10 @@ function showResult(data) {
   // відповідь «не вдалося зрозуміти» — не виправлений текст: без кнопок
   const unclear = _lastFixedText.startsWith('Не вдалося зрозуміти текст');
   card.classList.toggle('result-unclear', unclear);
-  card.querySelector('.card-title').lastChild.textContent = unclear ? ' 🤔 Незрозумілий текст' : ' Виправлений текст';
+  const titleIcon = card.querySelector('.card-title span');
+  titleIcon.dataset.check ??= titleIcon.innerHTML;
+  titleIcon.innerHTML = unclear ? ICON_QUESTION : titleIcon.dataset.check;
+  card.querySelector('.card-title').lastChild.textContent = unclear ? ' Незрозумілий текст' : ' Виправлений текст';
   if (data.noChanges || data.changes.length === 0) {
     badge.textContent = '0';
     changesList.innerHTML = `<div class="no-changes"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Текст вже правильний! Помилок не знайдено.</div>`;
