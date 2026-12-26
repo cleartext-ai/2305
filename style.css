@@ -1625,17 +1625,6 @@ body.admin-light-theme .model-add-input option.opt-disabled-model {
 #app-screen .app-banner::before { opacity: 0.5; }
 #app-screen:has(#appBanner:not([style*="none"])) .app-body { padding-bottom: 10px; }
 
-/* ══ Вибір стилю виправлення ══ */
-.tone-row { display: flex; gap: 8px; padding: 0 26px 10px; }
-.tone-btn {
-  min-height: 36px; padding: 0 16px; border: 0; border-radius: 999px; cursor: pointer;
-  font: inherit; font-size: 14px; font-weight: 600; color: var(--ct-text2);
-  background: var(--ct-fill); box-shadow: var(--ct-inner);
-}
-.tone-btn[aria-pressed="true"] { color: #fff; background: var(--ct-accent); }
-.tone-row { margin-left: auto; padding: 0; }
-.tone-row[hidden] { display: none; }
-.tone-row .tone-btn { min-height: 44px; color: #fff; background: var(--ct-accent); }
 
 /* ══ Антирусизм: жвавіша картка результату ══ */
 #antirusTitle { padding: 20px 26px 0; font-size: 15px; font-weight: 700; color: var(--ct-ok); }
