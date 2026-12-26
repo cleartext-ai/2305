@@ -1633,3 +1633,6 @@ body.admin-light-theme .model-add-input option.opt-disabled-model {
   background: var(--ct-fill); box-shadow: var(--ct-inner);
 }
 .tone-btn[aria-pressed="true"] { color: #fff; background: var(--ct-accent); }
+.tone-row { margin-left: auto; padding: 0; }
+.tone-row[hidden] { display: none; }
+.tone-row .tone-btn { min-height: 44px; color: #fff; background: var(--ct-accent); }

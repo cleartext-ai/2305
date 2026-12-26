@@ -2000,8 +2000,8 @@ textInput.addEventListener('input', () => {
   if (len > 800) textInput.value = textInput.value.slice(0, 800);
 });
 
-document.getElementById('fixBtn').onclick = fixText;
-textInput.addEventListener('keydown', e => { if (e.key==='Enter' && e.ctrlKey) fixText(); });
+document.getElementById('fixBtn').onclick = askTone;
+textInput.addEventListener('keydown', e => { if (e.key==='Enter' && e.ctrlKey) askTone(); });
 
 
 // ── Стиль виправлення: офіційний, дружній або без змін стилю ──
@@ -2014,10 +2014,22 @@ function tonePrompt() {
   if (!fixTone) return '';
   return `\n\nСТИЛЬ, ЯКИЙ ОБРАВ КОРИСТУВАЧ (має пріоритет над правилом мінімальних змін і збереження стилю): ${TONES[fixTone]}. Перепиши виправлений текст у цьому стилі, не змінюючи змісту й не додаючи нових думок. Решта правил і формат JSON чинні. Якщо стиль змінив текст, додай це в changes і постав noChanges: false.`;
 }
+function showTonePicker(show) {
+  document.getElementById('toneRow').hidden = !show;
+  document.getElementById('fixBtn').style.display = show ? 'none' : '';
+}
+// ✦ спершу показує вибір стилю; виправлення починається після вибору
+function askTone() {
+  if (document.getElementById('fixBtn').disabled) return;
+  if (!textInput.value.trim()) return fixText();
+  showTonePicker(true);
+}
 document.querySelectorAll('.tone-btn').forEach(btn => btn.addEventListener('click', () => {
-  fixTone = fixTone === btn.dataset.tone ? '' : btn.dataset.tone;
-  document.querySelectorAll('.tone-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tone === fixTone)));
+  fixTone = btn.dataset.tone;
+  showTonePicker(false);
+  fixText();
 }));
+textInput.addEventListener('input', () => showTonePicker(false));
 
 async function fixText() {
   const text = textInput.value.trim();
