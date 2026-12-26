@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <title>ClearText AI</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261226g">
+<link rel="stylesheet" href="style.css?v=20261226h">
 </head>
 <body>
 
@@ -524,10 +524,6 @@
     <select class="model-sel" id="modelSelect"></select>
   </div>
 
-  <div class="app-banner" id="appBanner" style="display:none">
-    <span class="app-banner-icon" id="appBannerIcon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
-    <span class="app-banner-text" id="appBannerText"></span>
-  </div>
 
   <div class="app-body">
 
@@ -713,6 +709,11 @@
 
   </div>
 
+  <div class="app-banner" id="appBanner" style="display:none">
+    <span class="app-banner-icon" id="appBannerIcon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span>
+    <span class="app-banner-text" id="appBannerText"></span>
+  </div>
+
   <!-- ═══ TAB BAR ═══ -->
   <nav class="tab-bar" id="tabBar">
     <div class="tab-indicator" id="tabIndicator"></div>
@@ -731,7 +732,7 @@
   </nav>
 </div>
 
-<script type="module" src="script.js?v=20261226g"></script>
+<script type="module" src="script.js?v=20261226h"></script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
