@@ -2004,6 +2004,21 @@ document.getElementById('fixBtn').onclick = fixText;
 textInput.addEventListener('keydown', e => { if (e.key==='Enter' && e.ctrlKey) fixText(); });
 
 
+// ── Стиль виправлення: офіційний, дружній або без змін стилю ──
+const TONES = {
+  formal: 'офіційно-діловий: ввічливе звертання на «Ви», без сленгу, скорочень і розмовних слів',
+  friendly: 'дружній і теплий: природна розмовна мова, звертання на «ти», без канцеляризмів'
+};
+let fixTone = '';
+function tonePrompt() {
+  if (!fixTone) return '';
+  return `\n\nСТИЛЬ, ЯКИЙ ОБРАВ КОРИСТУВАЧ (має пріоритет над правилом мінімальних змін і збереження стилю): ${TONES[fixTone]}. Перепиши виправлений текст у цьому стилі, не змінюючи змісту й не додаючи нових думок. Решта правил і формат JSON чинні. Якщо стиль змінив текст, додай це в changes і постав noChanges: false.`;
+}
+document.querySelectorAll('.tone-btn').forEach(btn => btn.addEventListener('click', () => {
+  fixTone = fixTone === btn.dataset.tone ? '' : btn.dataset.tone;
+  document.querySelectorAll('.tone-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tone === fixTone)));
+}));
+
 async function fixText() {
   const text = textInput.value.trim();
   if (!text) {
@@ -2041,7 +2056,7 @@ async function fixText() {
   document.getElementById('result-card').style.display = 'none';
   document.getElementById('errorBox').style.display = 'none';
 
-  const prompt = buildFixPrompt(text, getPromptTemplate(settings));
+  const prompt = buildFixPrompt(text, getPromptTemplate(settings)) + tonePrompt();
   const _fixStart = performance.now();
 
   // ── AUTO-ROTATING MODEL CALL ──────────────────

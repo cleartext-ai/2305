@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <title>ClearText AI</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261226h">
+<link rel="stylesheet" href="style.css?v=20261226i">
 </head>
 <body>
 
@@ -556,6 +556,10 @@
         <div class="card-header">
           <div class="card-title"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></span> Ваш текст</div>
         </div>
+        <div class="tone-row" role="group" aria-label="Стиль виправлення">
+          <button class="tone-btn" type="button" data-tone="formal" aria-pressed="false">Офіційна</button>
+          <button class="tone-btn" type="button" data-tone="friendly" aria-pressed="false">Дружня</button>
+        </div>
         <textarea id="text-input" placeholder="Напишіть речення яке хочете виправити…&#10;Наприклад: «я вчора ходив магазін купляв хліб і молоко»"></textarea>
         <div class="card-footer">
           <div class="char-count" id="charCount">0 / 800</div>
@@ -732,7 +736,7 @@
   </nav>
 </div>
 
-<script type="module" src="script.js?v=20261226h"></script>
+<script type="module" src="script.js?v=20261226i"></script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
