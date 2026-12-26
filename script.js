@@ -2247,6 +2247,12 @@ function showResult(data) {
   const resultText = document.getElementById('result-text');
   const changesList = document.getElementById('changes-list');
   const badge = document.getElementById('changes-badge');
+  // AI інколи повертає набір символів без змін: одне «слово», де злиплися 3+ літери та 3+ цифри
+  const typed = textInput.value.trim();
+  if (data.corrected.trim().toLowerCase() === typed.toLowerCase()
+      && /^(?=(?:.*\p{L}){3})(?=(?:.*\d){3})[\p{L}\d]+$/u.test(typed)) {
+    data.corrected = 'Не вдалося зрозуміти текст. Спробуйте написати інакше.';
+  }
   resultText.textContent = data.corrected;
   _lastFixedText = data.corrected || '';
   changesList.innerHTML = '';
