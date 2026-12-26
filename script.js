@@ -1798,14 +1798,16 @@ const RU_WORDS = [
 ];
 function fixRuWords(text) {
   let count = 0;
+  const pairs = [];
   for (const [ru, uk] of RU_WORDS) {
     const re = new RegExp(`(?<![\\p{L}'’-])${ru}(?![\\p{L}'’-])`, 'giu');
     text = text.replace(re, m => {
       count++;
+      pairs.push({ before: m, after: uk });
       return m[0] !== m[0].toLowerCase() ? uk[0].toUpperCase() + uk.slice(1) : uk;
     });
   }
-  return { text, count };
+  return { text, count, pairs };
 }
 
 async function fixRusisms() {
@@ -1816,7 +1818,7 @@ async function fixRusisms() {
   const out = document.getElementById('antirusOut');
   const list = document.getElementById('antirusList');
   const actions = document.getElementById('antirusActions');
-  const fail = msg => { out.style.display = ''; out.textContent = msg; list.innerHTML = ''; actions.style.display = 'none'; card.style.display = 'block'; };
+  const fail = msg => { document.getElementById('antirusTitle').textContent = 'Щось пішло не так'; out.style.display = ''; out.textContent = msg; list.innerHTML = ''; actions.style.display = 'none'; card.style.display = 'block'; };
   btn.disabled = true;
   btn.classList.add('loading');
   card.style.display = 'none';
@@ -1860,6 +1862,12 @@ async function fixRusisms() {
           ? unknown.map(w => `<div style="color:var(--ct-warn);font-weight:600">Слова «${escHtml(w)}» не існує.</div>`).join('')
           : changes.length || local.count ? '' : '<div class="no-changes">Русизмів не знайдено.</div>';
         actions.style.display = onlyUnknown ? 'none' : '';
+        const fixed = changes.length + local.count;
+        document.getElementById('antirusTitle').textContent =
+          onlyUnknown ? '🤔 Такого слова немає' : fixed ? '✨ Тепер без русизмів' : unknown.length ? '🔎 Перевірено' : '👏 Чиста українська';
+        const pairs = [...local.pairs, ...changes].filter(c => c.before && c.after && c.before !== c.after);
+        list.insertAdjacentHTML('afterbegin', pairs.map(c =>
+          `<span class="anti-chip"><s>${escHtml(c.before)}</s> → <b>${escHtml(c.after)}</b></span>`).join(''));
         card.style.display = 'block';
         saveStats(changes.length + local.count, !(changes.length + local.count), model, all, performance.now() - start);
         return;

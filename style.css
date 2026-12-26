@@ -1636,3 +1636,14 @@ body.admin-light-theme .model-add-input option.opt-disabled-model {
 .tone-row { margin-left: auto; padding: 0; }
 .tone-row[hidden] { display: none; }
 .tone-row .tone-btn { min-height: 44px; color: #fff; background: var(--ct-accent); }
+
+/* ══ Антирусизм: жвавіша картка результату ══ */
+#antirusTitle { padding: 20px 26px 0; font-size: 15px; font-weight: 700; color: var(--ct-ok); }
+#antirusOut { padding-top: 8px; font-size: 26px !important; font-weight: 700; letter-spacing: -0.02em; }
+.anti-chip {
+  display: inline-block; margin: 0 8px 8px 0; padding: 7px 14px; border-radius: 999px;
+  font-size: 14px; color: var(--ct-text); background: var(--ct-fill2); box-shadow: var(--ct-inner);
+}
+.anti-chip s { color: var(--ct-bad); }
+.anti-chip b { color: var(--ct-ok); }
+#antirusList .no-changes { display: none; }
